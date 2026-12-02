@@ -71,7 +71,12 @@ export function Footer() {
             </li>
             <li>
               <Link href="/para-empresas" className="hover:text-amber-600 hover:underline transition-colors">
-                Para Empresas
+                Para Empresas (Destacar Vacante)
+              </Link>
+            </li>
+            <li>
+              <Link href="/servicios" className="hover:text-amber-600 hover:underline transition-colors">
+                Camello Pro & Revisión de CV
               </Link>
             </li>
             <li>

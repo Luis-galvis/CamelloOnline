@@ -46,6 +46,24 @@ export default async function MejoresSemanaPage() {
             <li>Fuente directa (ATS): <strong>+5</strong></li>
           </ul>
         </details>
+
+        {/* Banner discreto a Camello Pro / Revisión de CV */}
+        <div className="bg-amber-50/90 border border-amber-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div className="space-y-0.5">
+            <p className="text-xs sm:text-sm font-extrabold text-slate-900">
+              ⚡ ¿Te postulas y no te llaman? Optimiza tu CV para filtros ATS
+            </p>
+            <p className="text-xs text-slate-600">
+              Revisión personalizada + Top 10 vacantes para tu perfil desde $19.000 COP con Mercado Pago.
+            </p>
+          </div>
+          <Link
+            href="/servicios"
+            className="shrink-0 inline-flex items-center justify-center px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-extrabold transition-colors"
+          >
+            Ver Camello Pro →
+          </Link>
+        </div>
       </header>
 
       <div className="grid grid-cols-1 gap-3.5 sm:gap-4">

@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getJobsByFilter } from '@/lib/services/market-stats';
 import { ServerJobList } from '@/components/jobs/ServerJobList';
+import { USD_PARTNERS } from '@/lib/monetization';
 
 export const metadata: Metadata = {
   title: 'Trabajo Remoto en Dólares (USD) desde Colombia | Camello Online',
@@ -33,6 +34,37 @@ export default async function RemotoUsdPage() {
 
       <p className="text-xs text-slate-400 font-semibold">{jobs.length} vacantes destacadas</p>
       <ServerJobList jobs={jobs} />
+
+      {/* Bloque de afiliados / herramientas para cobrar en USD */}
+      <section className="bg-gradient-to-br from-slate-900 to-indigo-950 rounded-2xl p-5 sm:p-6 text-white space-y-4">
+        <div className="space-y-1">
+          <span className="inline-block px-2.5 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/30 text-amber-300 text-[11px] font-bold">
+            💵 Guía práctica para talento remoto
+          </span>
+          <h2 className="text-lg font-black">¿Cómo cobrar tu salario en dólares desde Colombia?</h2>
+          <p className="text-xs text-slate-300">
+            Herramientas recomendadas por la comunidad para recibir pagos internacionales con mejores tasas y menores comisiones.
+          </p>
+        </div>
+        <div className="grid sm:grid-cols-3 gap-3">
+          {USD_PARTNERS.map(p => (
+            <a
+              key={p.name}
+              href={p.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-xl p-4 bg-white/5 hover:bg-white/10 border border-white/10 hover:border-amber-400/40 transition-all flex flex-col justify-between gap-3"
+            >
+              <div className="space-y-1">
+                <div className="font-extrabold text-sm text-amber-300">{p.name}</div>
+                <div className="text-[11px] font-semibold text-white">{p.tagline}</div>
+                <p className="text-xs text-slate-300 leading-relaxed">{p.benefit}</p>
+              </div>
+              <span className="text-xs font-bold text-amber-400">{p.cta} →</span>
+            </a>
+          ))}
+        </div>
+      </section>
     </main>
   );
 }
