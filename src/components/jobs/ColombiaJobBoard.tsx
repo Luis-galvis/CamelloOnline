@@ -414,6 +414,13 @@ export function ColombiaJobBoard() {
               <Trophy className="w-4 h-4 text-white shrink-0" />
               <span>Ranking de la Semana</span>
             </Link>
+            <Link
+              href="/servicios"
+              className="flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-300 border border-slate-800 text-xs font-extrabold shadow-xs transition-all whitespace-nowrap"
+            >
+              <Sparkles className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+              <span>Revisión CV · Pro</span>
+            </Link>
             <div className="px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-left sm:text-right shrink-0">
               <div className="text-xs font-bold text-slate-900">+{jobs.length} vacantes</div>
               <div className="text-[10px] text-emerald-600 font-semibold">Verificadas a diario</div>

@@ -124,6 +124,26 @@ export default function ParaEmpresasPage() {
         <h2 className="text-xl font-black text-slate-900 text-center">Publica tu vacante ahora</h2>
         <PublishJobForm />
       </div>
+
+      {/* Respaldo del creador */}
+      <section className="bg-slate-50 rounded-2xl border border-slate-200 p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div className="space-y-0.5">
+          <p className="text-xs sm:text-sm font-extrabold text-slate-900">
+            👨‍💻 Operado directamente por Luis Galvis — Data Engineer, automatización y educación
+          </p>
+          <p className="text-xs text-slate-600">
+            Trato directo sin agencias intermediarias. Si necesitas publicar varias vacantes o una campaña a medida, contáctame.
+          </p>
+        </div>
+        <a
+          href="https://luisgalvisde.vercel.app/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="shrink-0 inline-flex items-center justify-center px-4 py-2 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-900 text-xs font-bold transition-colors"
+        >
+          Ver perfil de Luis Galvis →
+        </a>
+      </section>
     </div>
   );
 }

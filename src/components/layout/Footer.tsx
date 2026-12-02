@@ -209,8 +209,23 @@ export function Footer() {
       {/* Bottom Bar */}
       <div className="max-w-7xl mx-auto pt-6 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 gap-4">
         <p>© 2026 CamelloOnline (camelloonline.com) - Portal de Empleo y Trabajo Remoto en Colombia.</p>
-        <p className="flex items-center gap-1">
-          Hecho con pasión para el talento colombiano <Heart className="w-3.5 h-3.5 text-rose-500 fill-rose-500 inline" />
+        <p className="flex flex-wrap items-center justify-center gap-1.5">
+          <span>
+            Creado por{' '}
+            <a
+              href="https://luisgalvisde.vercel.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-bold text-slate-600 hover:text-amber-600 underline decoration-amber-400/60 underline-offset-2 transition-colors"
+            >
+              Luis Galvis
+            </a>{' '}
+            (Data Engineer)
+          </span>
+          <span>·</span>
+          <span className="flex items-center gap-1">
+            Hecho con pasión para Colombia <Heart className="w-3.5 h-3.5 text-rose-500 fill-rose-500 inline" />
+          </span>
         </p>
       </div>
     </footer>

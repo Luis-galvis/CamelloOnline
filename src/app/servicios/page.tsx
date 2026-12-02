@@ -86,6 +86,29 @@ export default function ServiciosPage() {
         </div>
       </section>
 
+      {/* Quién está detrás — Confianza / Autoridad */}
+      <section className="bg-gradient-to-r from-slate-900 to-indigo-950 rounded-2xl p-6 text-white flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5">
+        <div className="space-y-1.5 max-w-2xl">
+          <span className="inline-block px-2.5 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/30 text-amber-300 text-[11px] font-bold">
+            👨‍💻 Creador de Camello Online
+          </span>
+          <h2 className="text-lg font-black text-white">
+            Hola, soy Luis Galvis — Data Engineer, automatización y educación
+          </h2>
+          <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            Construí Camello Online como una plataforma abierta para ayudar al talento colombiano a encontrar empleo real sin muros de pago. Cada revisión de CV y selección de vacantes la hago con criterio técnico real de la industria.
+          </p>
+        </div>
+        <a
+          href="https://luisgalvisde.vercel.app/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="shrink-0 inline-flex items-center justify-center px-5 py-3 rounded-xl bg-white hover:bg-amber-50 text-slate-900 text-xs sm:text-sm font-extrabold transition-colors"
+        >
+          Conoce mi portafolio →
+        </a>
+      </section>
+
       {/* Cómo funciona */}
       <section className="bg-white rounded-2xl border border-slate-200 p-6 space-y-4">
         <h2 className="text-base sm:text-lg font-black text-slate-900">¿Cómo funciona después de pagar con Mercado Pago?</h2>
