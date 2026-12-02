@@ -1,5 +1,5 @@
 import 'server-only';
-import { supabaseAdmin } from '@/lib/supabase-server';
+import { supabaseAdmin, supabaseServerPublic } from '@/lib/supabase-server';
 import { detectJobCategory } from './scrapers/category-detector';
 import { mapDbRowToJobPost } from './job-finder';
 import { JobPost } from '@/types';
@@ -16,32 +16,48 @@ const JOB_SELECT = `
 let cachedActiveRows: { data: any[]; expiresAt: number } | null = null;
 const ACTIVE_ROWS_TTL_MS = 10 * 60 * 1000; // 10 minutos en memoria (0 ISR Writes)
 
-/** Trae TODAS las vacantes activas (paginado) con caché en memoria por 10 min. Devuelve [] si la BD no responde. */
+async function queryActiveRowsWith(client: typeof supabaseAdmin): Promise<{ rows: any[]; hadError: boolean }> {
+  const rows: any[] = [];
+  for (let from = 0; from < 50000; from += 1000) {
+    const { data, error } = await client
+      .from('job_posts')
+      .select(JOB_SELECT)
+      .eq('status', 'active')
+      .order('created_at', { ascending: false })
+      .range(from, from + 999);
+    if (error) {
+      console.warn('[market-stats] Error en consulta Supabase:', error.message);
+      return { rows, hadError: true };
+    }
+    if (!data || data.length === 0) break;
+    rows.push(...data);
+    if (data.length < 1000) break;
+  }
+  return { rows, hadError: false };
+}
+
+/** Trae TODAS las vacantes activas (paginado) con caché en memoria por 10 min y respaldo público automático. */
 export async function fetchActiveRows(): Promise<any[]> {
   if (cachedActiveRows && Date.now() < cachedActiveRows.expiresAt) {
     return cachedActiveRows.data;
   }
 
-  const rows: any[] = [];
   try {
-    for (let from = 0; from < 50000; from += 1000) {
-      const { data } = await supabaseAdmin
-        .from('job_posts')
-        .select(JOB_SELECT)
-        .eq('status', 'active')
-        .order('created_at', { ascending: false })
-        .range(from, from + 999);
-      if (!data || data.length === 0) break;
-      rows.push(...data);
-      if (data.length < 1000) break;
+    let { rows, hadError } = await queryActiveRowsWith(supabaseAdmin);
+    if (hadError || rows.length === 0) {
+      const fallback = await queryActiveRowsWith(supabaseServerPublic);
+      if (fallback.rows.length > 0) {
+        rows = fallback.rows;
+      }
     }
     if (rows.length > 0) {
       cachedActiveRows = { data: rows, expiresAt: Date.now() + ACTIVE_ROWS_TTL_MS };
     }
+    return rows;
   } catch (e) {
     console.warn('[market-stats] Error trayendo vacantes activas:', e);
+    return [];
   }
-  return rows;
 }
 
 export interface NewTodayByProfile {

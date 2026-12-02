@@ -85,10 +85,10 @@ export function Navbar() {
           </Link>
 
           {/* Desktop Section Switcher Tabs (Hidden on Mobile) */}
-          <nav className="hidden xl:flex items-center bg-slate-100/90 p-1 rounded-xl border border-slate-200/80 min-w-0">
+          <nav className="hidden xl:flex items-center gap-0.5 bg-slate-100/90 p-1 rounded-xl border border-slate-200/80 min-w-0 overflow-x-auto">
             <Link
               href="/mejores-de-la-semana"
-              className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all whitespace-nowrap ${
+              className={`flex items-center gap-1 px-2 2xl:px-2.5 py-1.5 rounded-lg text-[11px] 2xl:text-xs font-bold transition-all whitespace-nowrap shrink-0 ${
                 isRankingActive
                   ? 'bg-gradient-to-r from-amber-500 to-orange-600 text-white shadow-xs'
                   : 'bg-amber-50 text-amber-800 border border-amber-200/80 hover:bg-amber-100'
@@ -100,7 +100,7 @@ export function Navbar() {
 
             <Link
               href="/termometro"
-              className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all whitespace-nowrap ${
+              className={`flex items-center gap-1 px-2 2xl:px-2.5 py-1.5 rounded-lg text-[11px] 2xl:text-xs font-bold transition-all whitespace-nowrap shrink-0 ${
                 pathname === '/termometro'
                   ? 'bg-white text-indigo-700 shadow-xs border border-slate-200/70'
                   : 'text-slate-600 hover:text-slate-900'
@@ -111,7 +111,7 @@ export function Navbar() {
 
             <Link
               href="/"
-              className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all whitespace-nowrap ${
+              className={`flex items-center gap-1 px-2 2xl:px-2.5 py-1.5 rounded-lg text-[11px] 2xl:text-xs font-bold transition-all whitespace-nowrap shrink-0 ${
                 isTechActive
                   ? 'bg-white text-indigo-700 shadow-xs border border-slate-200/70'
                   : 'text-slate-600 hover:text-slate-900'
@@ -119,7 +119,7 @@ export function Navbar() {
             >
               <Laptop className="w-3.5 h-3.5 text-indigo-600 shrink-0" />
               <span>Tech & IA</span>
-              <span className={`text-[10px] px-1.5 py-0.2 rounded-full font-extrabold ${
+              <span className={`hidden 2xl:inline-flex text-[10px] px-1.5 py-0.2 rounded-full font-extrabold ${
                 isTechActive ? 'bg-indigo-100 text-indigo-800' : 'bg-slate-200 text-slate-600'
               }`}>
                 {techJobsCount}
@@ -128,15 +128,15 @@ export function Navbar() {
 
             <Link
               href="/remoto-colombia"
-              className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all whitespace-nowrap ${
+              className={`flex items-center gap-1 px-2 2xl:px-2.5 py-1.5 rounded-lg text-[11px] 2xl:text-xs font-bold transition-all whitespace-nowrap shrink-0 ${
                 isGeneralRemoteActive
                   ? 'bg-white text-emerald-700 shadow-xs border border-slate-200/70'
                   : 'text-slate-600 hover:text-slate-900'
               }`}
             >
               <Headphones className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-              <span>Remoto (No Tech)</span>
-              <span className={`text-[10px] px-1.5 py-0.2 rounded-full font-extrabold ${
+              <span>Remoto</span>
+              <span className={`hidden 2xl:inline-flex text-[10px] px-1.5 py-0.2 rounded-full font-extrabold ${
                 isGeneralRemoteActive ? 'bg-emerald-100 text-emerald-800' : 'bg-emerald-100 text-emerald-700'
               }`}>
                 {generalRemoteCount}
@@ -145,7 +145,7 @@ export function Navbar() {
 
             <Link
               href="/ventas-comercial"
-              className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all whitespace-nowrap ${
+              className={`flex items-center gap-1 px-2 2xl:px-2.5 py-1.5 rounded-lg text-[11px] 2xl:text-xs font-bold transition-all whitespace-nowrap shrink-0 ${
                 isSalesActive
                   ? 'bg-white text-amber-700 shadow-xs border border-slate-200/70'
                   : 'text-slate-600 hover:text-slate-900'
@@ -153,7 +153,7 @@ export function Navbar() {
             >
               <Store className="w-3.5 h-3.5 text-amber-600 shrink-0" />
               <span>Ventas</span>
-              <span className={`text-[10px] px-1.5 py-0.2 rounded-full font-extrabold ${
+              <span className={`hidden 2xl:inline-flex text-[10px] px-1.5 py-0.2 rounded-full font-extrabold ${
                 isSalesActive ? 'bg-amber-100 text-amber-800' : 'bg-amber-100 text-amber-700'
               }`}>
                 {salesJobsCount}
@@ -162,7 +162,7 @@ export function Navbar() {
 
             <Link
               href="/para-empresas"
-              className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all whitespace-nowrap ${
+              className={`flex items-center gap-1 px-2 2xl:px-2.5 py-1.5 rounded-lg text-[11px] 2xl:text-xs font-bold transition-all whitespace-nowrap shrink-0 ${
                 pathname === '/para-empresas'
                   ? 'bg-white text-slate-900 shadow-xs border border-slate-200/70'
                   : 'text-slate-600 hover:text-slate-900'
@@ -173,7 +173,7 @@ export function Navbar() {
 
             <Link
               href="/newsletter"
-              className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all whitespace-nowrap ${
+              className={`flex items-center gap-1 px-2 2xl:px-2.5 py-1.5 rounded-lg text-[11px] 2xl:text-xs font-bold transition-all whitespace-nowrap shrink-0 ${
                 pathname === '/newsletter'
                   ? 'bg-white text-rose-700 shadow-xs border border-slate-200/70'
                   : 'text-slate-600 hover:text-slate-900'

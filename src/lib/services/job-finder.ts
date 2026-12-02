@@ -1,6 +1,6 @@
 import 'server-only';
 import { cache } from 'react';
-import { supabaseAdmin } from '@/lib/supabase-server';
+import { supabaseAdmin, supabaseServerPublic } from '@/lib/supabase-server';
 import { INITIAL_JOB_POSTS } from '@/lib/mock-data';
 import { JobPost } from '@/types';
 import { normalizeLocation } from './scrapers/location-normalizer';
@@ -143,6 +143,18 @@ export const getJobBySlug = cache(async function getJobBySlug(slug: string): Pro
 
     if (!error && data) {
       return mapDbRowToJobPost(data);
+    }
+
+    if (error) {
+      const fallback = await supabaseServerPublic
+        .from('job_posts')
+        .select(JOB_SELECT)
+        .eq('slug', slug)
+        .eq('status', 'active')
+        .maybeSingle();
+      if (!fallback.error && fallback.data) {
+        return mapDbRowToJobPost(fallback.data);
+      }
     }
   } catch {
     // caer al fallback de JSON seed
