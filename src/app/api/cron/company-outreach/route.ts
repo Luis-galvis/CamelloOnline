@@ -43,8 +43,21 @@ export async function GET(request: Request) {
         body: JSON.stringify({
           from: fromEmail,
           to: [email],
-          subject: 'Publica tus vacantes gratis en Camello Online',
-          html: `<p>Hola,</p><p>En Camello Online puedes publicar tus vacantes gratis y llegar a talento junior y remoto en Colombia.</p><p><a href="${link}" style="background:#d97706;color:#fff;padding:12px 24px;border-radius:12px;text-decoration:none;font-weight:bold;">Publicar vacante →</a></p><p>Este enlace expira en 7 días.</p>`,
+          subject: 'Publica o destaca tus vacantes en Camello Online Colombia',
+          html: `<div style="max-width:560px;font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#0f172a;">
+            <p>Hola${c.name ? ` equipo de <strong>${c.name}</strong>` : ''},</p>
+            <p>En <strong>Camello Online</strong> conectamos a empresas con talento junior, tech y remoto en Colombia (sin intermediarios).</p>
+            <p>Tienes dos opciones para recibir postulantes hoy mismo:</p>
+            <ul>
+              <li><strong>Gratis ($0 COP):</strong> Publica tu vacante en el tablero general.</li>
+              <li><strong>Destacada 7 días + Newsletter ($49.000 COP):</strong> Fijamos tu vacante en el Top y la enviamos directo a nuestra comunidad suscrita (pago fácil con PSE, Nequi o tarjeta).</li>
+            </ul>
+            <p style="margin:20px 0;">
+              <a href="${link}" style="background:#d97706;color:#fff;padding:12px 22px;border-radius:10px;text-decoration:none;font-weight:bold;display:inline-block;margin-right:8px;">Publicar vacante →</a>
+              <a href="https://mpago.li/29P2BWd" style="background:#009EE3;color:#fff;padding:12px 22px;border-radius:10px;text-decoration:none;font-weight:bold;display:inline-block;">Destacar ($49.000 COP) →</a>
+            </p>
+            <p style="font-size:12px;color:#64748b;">El enlace de publicación expira en 7 días.</p>
+          </div>`,
         }),
       });
       if (res.ok) sent++;

@@ -42,6 +42,16 @@ function buildHtml(ranked: any[]): string {
       <div style="margin-top:20px;text-align:center;">
         <a href="${BASE}" style="background:#d97706;color:#fff;text-decoration:none;padding:12px 24px;border-radius:12px;font-weight:700;font-size:14px;display:inline-block;">Ver todas las vacantes</a>
       </div>
+      <div style="margin-top:24px;padding:18px;border-radius:12px;background:#fffbeb;border:1px solid #fde68a;">
+        <div style="font-size:14px;font-weight:800;color:#0f172a;">⚡ ¿Te postulas y no te llaman?</div>
+        <p style="font-size:13px;color:#475569;margin:6px 0 12px;line-height:1.45;">
+          Optimiza tu CV para filtros ATS + recibe 10 vacantes elegidas para tu perfil (<strong>$19.000 COP</strong>) o activa las <strong>Alertas VIP</strong> (<strong>$12.000 COP/mes</strong>) pagando fácil con PSE o Nequi.
+        </p>
+        <a href="${BASE}/servicios" style="background:#0f172a;color:#fff;text-decoration:none;padding:10px 18px;border-radius:10px;font-weight:700;font-size:13px;display:inline-block;">Ver Camello Pro →</a>
+      </div>
+      <p style="font-size:12px;color:#64748b;text-align:center;margin:16px 0 0;">
+        🏢 ¿Tu empresa está contratando? <a href="${BASE}/para-empresas" style="color:#d97706;font-weight:700;text-decoration:none;">Destaca tu vacante en este newsletter ($49.000 COP) →</a>
+      </p>
     </div>
     <p style="font-size:11px;color:#999;text-align:center;margin-top:16px;">Recibes este correo porque te suscribiste en camelloonline.com. 100% gratis.</p>
   </div>

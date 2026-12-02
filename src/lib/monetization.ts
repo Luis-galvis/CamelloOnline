@@ -28,7 +28,7 @@ export const MERCADO_PAGO_PRODUCTS: Record<MercadoPagoProduct['id'], MercadoPago
       'Prioridad en el Ranking de Mejores Camellos',
       'Soporte directo para edición y difusión',
     ],
-    checkoutUrl: (process.env.NEXT_PUBLIC_MP_FEATURED_JOB_URL || '').trim(),
+    checkoutUrl: (process.env.NEXT_PUBLIC_MP_FEATURED_JOB_URL || 'https://mpago.li/29P2BWd').trim(),
     envVarName: 'NEXT_PUBLIC_MP_FEATURED_JOB_URL',
   },
   cv_review: {
@@ -45,7 +45,7 @@ export const MERCADO_PAGO_PRODUCTS: Record<MercadoPagoProduct['id'], MercadoPago
       'Revisión de titular y perfil de LinkedIn',
       'Lista curada de 10 vacantes reales que hacen match contigo',
     ],
-    checkoutUrl: (process.env.NEXT_PUBLIC_MP_CV_REVIEW_URL || '').trim(),
+    checkoutUrl: (process.env.NEXT_PUBLIC_MP_CV_REVIEW_URL || 'https://mpago.li/1kdEKZM').trim(),
     envVarName: 'NEXT_PUBLIC_MP_CV_REVIEW_URL',
   },
   vip_alerts: {
@@ -62,7 +62,7 @@ export const MERCADO_PAGO_PRODUCTS: Record<MercadoPagoProduct['id'], MercadoPago
       'Selección filtrada de ofertas con menos de 25 postulantes',
       'Cancela cuando quieras sin permanencia',
     ],
-    checkoutUrl: (process.env.NEXT_PUBLIC_MP_VIP_ALERTS_URL || '').trim(),
+    checkoutUrl: (process.env.NEXT_PUBLIC_MP_VIP_ALERTS_URL || 'https://mpago.li/2gt9b97').trim(),
     envVarName: 'NEXT_PUBLIC_MP_VIP_ALERTS_URL',
   },
 };
