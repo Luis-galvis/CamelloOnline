@@ -13,9 +13,10 @@ export const metadata: Metadata = {
 export default function ServiciosPage() {
   const cvReview = MERCADO_PAGO_PRODUCTS.cv_review;
   const vipAlerts = MERCADO_PAGO_PRODUCTS.vip_alerts;
+  const featuredJob = MERCADO_PAGO_PRODUCTS.featured_job;
 
   return (
-    <div className="w-full max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-10">
+    <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-10">
       <div className="flex items-center">
         <Link href="/" className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-500 hover:text-slate-900 transition-colors">
           <ArrowLeft className="w-3.5 h-3.5" />
@@ -29,21 +30,21 @@ export default function ServiciosPage() {
           <span>Postularse en Camello Online siempre será 100% gratis</span>
         </span>
         <h1 className="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight">
-          Consigue tu próximo <span className="text-amber-600">camello más rápido</span>
+          Planes <span className="text-amber-600">Camello Pro</span> para Candidatos y Empresas
         </h1>
         <p className="text-sm sm:text-base text-slate-600">
-          Servicios opcionales pensados para talento en Colombia que quiere pasar los filtros automáticos (ATS) y postularse primero a las mejores vacantes remotas y sin experiencia.
+          Paga directo desde la web con PSE, Nequi, Daviplata o Tarjeta vía Mercado Pago: acelera tu búsqueda de empleo o destaca tus vacantes frente a nuestra comunidad en Colombia.
         </p>
       </header>
 
-      <section className="grid md:grid-cols-2 gap-6 items-stretch">
+      <section className="grid lg:grid-cols-3 gap-5 items-stretch">
         {/* Revisión de CV ATS */}
         <div className="bg-white rounded-2xl border-2 border-amber-300 p-6 flex flex-col justify-between space-y-6 shadow-sm">
           <div className="space-y-3">
             <span className="inline-block px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-extrabold">
               {cvReview.badge}
             </span>
-            <h2 className="text-xl font-black text-slate-900">{cvReview.name}</h2>
+            <h2 className="text-lg font-black text-slate-900">{cvReview.name}</h2>
             <div>
               <span className="text-3xl font-black text-slate-900">{cvReview.priceCop}</span>
               <span className="text-xs text-slate-500 ml-1.5">{cvReview.period}</span>
@@ -67,7 +68,7 @@ export default function ServiciosPage() {
             <span className="inline-block px-2.5 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/40 text-indigo-200 text-xs font-extrabold">
               {vipAlerts.badge}
             </span>
-            <h2 className="text-xl font-black text-white">{vipAlerts.name}</h2>
+            <h2 className="text-lg font-black text-white">{vipAlerts.name}</h2>
             <div>
               <span className="text-3xl font-black text-white">{vipAlerts.priceCop}</span>
               <span className="text-xs text-slate-300 ml-1.5">{vipAlerts.period}</span>
@@ -83,6 +84,38 @@ export default function ServiciosPage() {
             </ul>
           </div>
           <MercadoPagoButton productId="vip_alerts" variant="primary" />
+        </div>
+
+        {/* Vacante Destacada para Empresas */}
+        <div className="bg-white rounded-2xl border-2 border-indigo-200 p-6 flex flex-col justify-between space-y-6 shadow-sm">
+          <div className="space-y-3">
+            <span className="inline-block px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200 text-xs font-extrabold">
+              🏢 Para Empresas · {featuredJob.badge}
+            </span>
+            <h2 className="text-lg font-black text-slate-900">{featuredJob.name}</h2>
+            <div>
+              <span className="text-3xl font-black text-slate-900">{featuredJob.priceCop}</span>
+              <span className="text-xs text-slate-500 ml-1.5">{featuredJob.period}</span>
+            </div>
+            <p className="text-sm text-slate-600 leading-relaxed">{featuredJob.description}</p>
+            <ul className="space-y-2.5 text-sm text-slate-700 pt-2">
+              {featuredJob.features.map(item => (
+                <li key={item} className="flex items-start gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-indigo-600 shrink-0 mt-0.5" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="space-y-2">
+            <MercadoPagoButton productId="featured_job" variant="dark" />
+            <Link
+              href="/para-empresas"
+              className="block text-center text-xs font-bold text-indigo-700 hover:underline pt-1"
+            >
+              ¿Prefieres publicar gratis? Ir a Para Empresas →
+            </Link>
+          </div>
         </div>
       </section>
 

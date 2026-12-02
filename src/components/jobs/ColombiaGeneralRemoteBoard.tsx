@@ -36,6 +36,7 @@ import { extractApplicantCount } from '@/lib/services/scrapers/applicant-extract
 import { calculateJobAgeHours } from '@/lib/services/scrapers/date-extractor';
 import { normalizeLocation } from '@/lib/services/scrapers/location-normalizer';
 import { JobPostingJsonLd } from '@/components/seo/JsonLdSchemas';
+import { InlinePromoCard } from '@/components/monetization/InlinePromoCard';
 
 type SortOption = 'newest' | 'oldest' | 'highest_salary' | 'lowest_salary' | 'zero_exp_first';
 type NonTechCategoryFilter = 'all' | 'customer_service' | 'sales_commercial' | 'marketing_digital' | 'virtual_assistant_ops' | 'hr_recruiting' | 'finance_accounting' | 'writing_content';
@@ -490,6 +491,9 @@ export function ColombiaGeneralRemoteBoard() {
           Mostrando ofertas publicadas hace menos de 3 semanas
         </span>
       </div>
+
+      {/* Subtle Native Camello Pro Banner */}
+      <InlinePromoCard variant="candidate" />
 
       {/* Jobs Grid */}
       {filteredJobs.length === 0 ? (

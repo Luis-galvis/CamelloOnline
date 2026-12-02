@@ -31,6 +31,7 @@ import { detectExperience, ExperienceTier } from '@/lib/services/scrapers/experi
 import { calculateJobAgeHours } from '@/lib/services/scrapers/date-extractor';
 import { normalizeLocation } from '@/lib/services/scrapers/location-normalizer';
 import { JobPostingJsonLd } from '@/components/seo/JsonLdSchemas';
+import { InlinePromoCard } from '@/components/monetization/InlinePromoCard';
 
 type SortOption = 'newest' | 'highest_salary' | 'lowest_salary' | 'ibague_first';
 type SalesSubCategory = 'all' | 'tat_mixto' | 'punto_venta' | 'contabilidad_finanzas' | 'gerencia_proyectos' | 'b2b_empresarial';
@@ -415,6 +416,9 @@ export function ColombiaSalesCommercialBoard() {
           )}
         </div>
       </div>
+
+      {/* Subtle Native Camello Pro Banner */}
+      <InlinePromoCard variant="candidate" />
 
       {/* Jobs Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">

@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, Fragment } from 'react';
 import Link from 'next/link';
 import { 
   Search, 
@@ -32,6 +32,7 @@ import { normalizeLocation } from '@/lib/services/scrapers/location-normalizer';
 import { detectContractType, getContractTypeLabel } from '@/lib/services/scrapers/contract-detector';
 import { calculateJobAgeHours } from '@/lib/services/scrapers/date-extractor';
 import { JobPostingJsonLd } from '@/components/seo/JsonLdSchemas';
+import { InlinePromoCard } from '@/components/monetization/InlinePromoCard';
 
 export function ColombiaJobBoard() {
   const { jobs, appliedJobIds, viewedJobIds, markJobAsViewed } = useAppStore();
@@ -529,6 +530,12 @@ export function ColombiaJobBoard() {
                     )}
                   </div>
                 </div>
+                {idx === 3 && <InlinePromoCard variant="candidate" />}
+                {idx === 9 && <InlinePromoCard variant="company" />}
+                {idx > 9 && (idx - 9) % 12 === 0 && (
+                  <InlinePromoCard variant={((idx - 9) / 12) % 2 === 1 ? 'candidate' : 'company'} />
+                )}
+                </Fragment>
               );
             })}
           </div>
@@ -956,7 +963,7 @@ export function ColombiaJobBoard() {
           </div>
         ) : (
           <div className="space-y-3">
-            {visibleJobs.map((job) => {
+            {visibleJobs.map((job, idx) => {
               const locInfo = getJobLocInfo(job);
               const isRem = locInfo.isRemote;
               const cat = getJobCategory(job);
@@ -966,8 +973,8 @@ export function ColombiaJobBoard() {
               const contractLabel = getJobContractLabel(job);
 
               return (
+                <Fragment key={job.id}>
                 <div
-                  key={job.id}
                   className={`rounded-xl p-5 border transition-all duration-150 flex flex-col justify-between gap-4 ${
                     isApplied
                       ? 'border-emerald-300 bg-emerald-50/40 hover:border-emerald-400 hover:shadow-md'
@@ -1230,6 +1237,12 @@ export function ColombiaJobBoard() {
                   </div>
 
                 </div>
+                {idx === 3 && <InlinePromoCard variant="candidate" />}
+                {idx === 9 && <InlinePromoCard variant="company" />}
+                {idx > 9 && (idx - 9) % 12 === 0 && (
+                  <InlinePromoCard variant={((idx - 9) / 12) % 2 === 1 ? 'candidate' : 'company'} />
+                )}
+                </Fragment>
               );
             })}
           </div>
