@@ -530,12 +530,6 @@ export function ColombiaJobBoard() {
                     )}
                   </div>
                 </div>
-                {idx === 3 && <InlinePromoCard variant="candidate" />}
-                {idx === 9 && <InlinePromoCard variant="company" />}
-                {idx > 9 && (idx - 9) % 12 === 0 && (
-                  <InlinePromoCard variant={((idx - 9) / 12) % 2 === 1 ? 'candidate' : 'company'} />
-                )}
-                </Fragment>
               );
             })}
           </div>
