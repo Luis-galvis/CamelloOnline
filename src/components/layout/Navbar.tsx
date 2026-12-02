@@ -59,7 +59,7 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-50 w-full border-b border-slate-200/80 bg-white/95 backdrop-blur-md shadow-xs">
       {/* Main Navigation Bar */}
-      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+      <div className="max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-8">
         
         {/* Desktop & Mobile Top Row */}
         <div className="h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-4">
@@ -85,22 +85,22 @@ export function Navbar() {
           </Link>
 
           {/* Desktop Section Switcher Tabs (Hidden on Mobile) */}
-          <nav className="hidden xl:flex items-center gap-0.5 bg-slate-100/90 p-1 rounded-xl border border-slate-200/80 min-w-0 overflow-x-auto">
+          <nav className="hidden xl:flex items-center gap-0.5 bg-slate-100/90 p-1 rounded-xl border border-slate-200/80 min-w-0">
             <Link
               href="/mejores-de-la-semana"
-              className={`flex items-center gap-1 px-2 2xl:px-2.5 py-1.5 rounded-lg text-[11px] 2xl:text-xs font-bold transition-all whitespace-nowrap shrink-0 ${
+              className={`flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all whitespace-nowrap shrink-0 ${
                 isRankingActive
                   ? 'bg-gradient-to-r from-amber-500 to-orange-600 text-white shadow-xs'
                   : 'bg-amber-50 text-amber-800 border border-amber-200/80 hover:bg-amber-100'
               }`}
             >
               <Trophy className={`w-3.5 h-3.5 shrink-0 ${isRankingActive ? 'text-white' : 'text-amber-600'}`} />
-              <span>Top Semana</span>
+              <span>Top</span>
             </Link>
 
             <Link
               href="/termometro"
-              className={`flex items-center gap-1 px-2 2xl:px-2.5 py-1.5 rounded-lg text-[11px] 2xl:text-xs font-bold transition-all whitespace-nowrap shrink-0 ${
+              className={`flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all whitespace-nowrap shrink-0 ${
                 pathname === '/termometro'
                   ? 'bg-white text-indigo-700 shadow-xs border border-slate-200/70'
                   : 'text-slate-600 hover:text-slate-900'
@@ -111,7 +111,7 @@ export function Navbar() {
 
             <Link
               href="/"
-              className={`flex items-center gap-1 px-2 2xl:px-2.5 py-1.5 rounded-lg text-[11px] 2xl:text-xs font-bold transition-all whitespace-nowrap shrink-0 ${
+              className={`flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all whitespace-nowrap shrink-0 ${
                 isTechActive
                   ? 'bg-white text-indigo-700 shadow-xs border border-slate-200/70'
                   : 'text-slate-600 hover:text-slate-900'
@@ -128,7 +128,7 @@ export function Navbar() {
 
             <Link
               href="/remoto-colombia"
-              className={`flex items-center gap-1 px-2 2xl:px-2.5 py-1.5 rounded-lg text-[11px] 2xl:text-xs font-bold transition-all whitespace-nowrap shrink-0 ${
+              className={`flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all whitespace-nowrap shrink-0 ${
                 isGeneralRemoteActive
                   ? 'bg-white text-emerald-700 shadow-xs border border-slate-200/70'
                   : 'text-slate-600 hover:text-slate-900'
@@ -145,7 +145,7 @@ export function Navbar() {
 
             <Link
               href="/ventas-comercial"
-              className={`flex items-center gap-1 px-2 2xl:px-2.5 py-1.5 rounded-lg text-[11px] 2xl:text-xs font-bold transition-all whitespace-nowrap shrink-0 ${
+              className={`flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all whitespace-nowrap shrink-0 ${
                 isSalesActive
                   ? 'bg-white text-amber-700 shadow-xs border border-slate-200/70'
                   : 'text-slate-600 hover:text-slate-900'
@@ -162,7 +162,7 @@ export function Navbar() {
 
             <Link
               href="/para-empresas"
-              className={`flex items-center gap-1 px-2 2xl:px-2.5 py-1.5 rounded-lg text-[11px] 2xl:text-xs font-bold transition-all whitespace-nowrap shrink-0 ${
+              className={`flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all whitespace-nowrap shrink-0 ${
                 pathname === '/para-empresas'
                   ? 'bg-white text-slate-900 shadow-xs border border-slate-200/70'
                   : 'text-slate-600 hover:text-slate-900'
@@ -173,7 +173,7 @@ export function Navbar() {
 
             <Link
               href="/newsletter"
-              className={`flex items-center gap-1 px-2 2xl:px-2.5 py-1.5 rounded-lg text-[11px] 2xl:text-xs font-bold transition-all whitespace-nowrap shrink-0 ${
+              className={`flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all whitespace-nowrap shrink-0 ${
                 pathname === '/newsletter'
                   ? 'bg-white text-rose-700 shadow-xs border border-slate-200/70'
                   : 'text-slate-600 hover:text-slate-900'
